@@ -1,0 +1,12 @@
+{
+  "id": "cyberhud", "nombre": "CyberHUD", "version": "3.0.0", "tipo": "cyberhud", "icono": "cyberhud",
+  "descripcion": "Pantalla ambiental de CyberHUD en el TV Box: partida, rango, clima, música, enfoque, cine, ciudad, IA y desarrollo.",
+  "requisitos": "TV Box encendido, en la misma red y con ADB autorizado. Sus ajustes están en la sección CyberHUD.",
+  "permisos": {
+    "tele": {"texto": "Manejar el TV Box desde el panel de CyberHUD", "defecto": true},
+    "traer": {"texto": "Mostrar CyberHUD en la tele al empezar una partida, aunque haya otra app puesta", "defecto": false},
+    "movil": {"texto": "Abrir el panel a tu Wi-Fi para usarlo desde el celular (sin cifrar, con clave)", "defecto": false}
+  },
+  "emite": [],
+  "recibe": []
+}

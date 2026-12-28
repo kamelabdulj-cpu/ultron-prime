@@ -1,0 +1,13 @@
+{
+  "id": "overlay", "nombre": "WhatsApp Overlay", "version": "1.0.0", "tipo": "overlay", "icono": "mensajes",
+  "descripcion": "WhatsApp, Discord y Telegram encima del juego.",
+  "requisitos": "Windows. League en modo sin bordes para verlo encima.",
+  "permisos": {
+    "ventanas": {"texto": "Mostrar y ocultar las ventanas de mensajería", "defecto": true},
+    "contador": {"texto": "Avisarte del número de mensajes sin leer (nunca su contenido)", "defecto": true},
+    "sugerir": {"texto": "Leer el chat abierto para sugerirte respuestas, con la IA de este PC", "defecto": true},
+    "sugerir_internet": {"texto": "Si la IA de este PC no puede (por ejemplo, con League abierto), enviar ese chat a Groq o Gemini para sugerir", "defecto": false}
+  },
+  "emite": ["estado", "sugerir"],
+  "recibe": []
+}

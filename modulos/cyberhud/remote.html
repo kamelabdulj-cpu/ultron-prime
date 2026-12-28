@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000">
+<title>HUD Remote</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--cy:#00F0FF;--mg:#FF007F;--dim:#0b3b42;--txt:#bdf8ff;--mut:#6fbcc6;--cyr:0,240,255;--mgr:255,0,127;--bg:#000;--pn:#03181b;--disp:'Orbitron','Segoe UI',sans-serif;--body:'Rajdhani','Segoe UI',sans-serif}
+body.vault{--cy:#FF2400;--mg:#FF6A3D;--dim:#4a0a0a;--txt:#ffd9d4;--mut:#c27a72;--cyr:255,36,0;--mgr:255,106,61;--bg:#0a0000;--pn:#1c0505}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--txt);font:600 17px var(--body);min-height:100vh;padding:env(safe-area-inset-top) 0 calc(74px + env(safe-area-inset-bottom));transition:background-color .4s}
+#scan{position:fixed;inset:0;pointer-events:none;z-index:150;background:linear-gradient(rgba(18,16,16,0) 50%,rgba(0,0,0,.2) 50%);background-size:100% 4px}
+#hb{display:flex;justify-content:space-between;padding:9px 14px;border-bottom:1px solid rgba(var(--cyr),.3);font:500 11px var(--disp);letter-spacing:.1em;color:var(--cy)}#hb b{color:#fff;font-weight:500}#hb .m{color:var(--mg)}#hb i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cy);box-shadow:0 0 8px var(--cy);margin-right:7px}
+header{padding:16px 16px 8px;text-align:center}
+#ttl{font:800 24px var(--disp);letter-spacing:.2em;color:var(--cy);text-shadow:0 0 8px var(--cy),0 0 24px rgba(var(--cyr),.6);display:inline-block;padding:6px 10px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+#ttl i{color:var(--mg);font-style:normal;text-shadow:0 0 8px var(--mg)}
+#lp{height:2px;width:0;background:var(--mg);box-shadow:0 0 8px var(--mg);margin:0 auto;max-width:200px}
+#sub{font-size:12px;color:var(--mut);letter-spacing:.25em;margin-top:4px}
+.panel{display:none;padding:10px 14px}.panel.on{display:block;animation:fi .25s}@keyframes fi{from{opacity:0;transform:translateY(6px)}}
+.card{position:relative;background:rgba(var(--cyr),.05);border:1px solid rgba(var(--cyr),.28);padding:12px 14px;margin-bottom:12px}
+.card::before,.card::after{content:'';position:absolute;width:11px;height:11px}.card::before{top:-1px;left:-1px;border-top:2px solid var(--cy);border-left:2px solid var(--cy)}.card::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--mg);border-right:2px solid var(--mg)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.md{padding:16px 6px;font-family:var(--disp);font-size:13px;letter-spacing:.08em}.md.on{background:var(--cy);color:#000;box-shadow:0 0 16px var(--cy)}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--cy);margin:6px 0}
+#toast{position:fixed;top:12px;left:50%;transform:translate(-50%,-160%);transition:.4s;z-index:200;background:#000;border:1px solid var(--cy);color:var(--cy);padding:10px 18px;text-align:center;box-shadow:0 0 18px rgba(var(--cyr),.5)}#toast.on{transform:translate(-50%,0)}
+h3{font:500 12px var(--disp);letter-spacing:.18em;color:var(--mut);margin-bottom:9px}
+small,.m{color:var(--mut);font-size:14px}
+button{font:700 16px var(--body);letter-spacing:.06em;color:var(--cy);background:rgba(var(--cyr),.08);border:1px solid var(--cy);border-radius:8px;padding:12px 10px;min-height:46px;cursor:pointer;text-transform:uppercase}
+button:active{background:var(--cy);color:#000;box-shadow:0 0 16px var(--cy)}
+button.mg{color:var(--mg);border-color:var(--mg);background:rgba(var(--mgr),.08)}button.mg:active{background:var(--mg);color:#000}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
+.pill{font:500 11px var(--disp);letter-spacing:.1em;padding:5px 9px;border-radius:20px;border:1px solid}.ok{color:var(--cy);border-color:var(--cy);box-shadow:0 0 8px rgba(var(--cyr),.4)}.bad{color:var(--mg);border-color:var(--mg)}
+.chip{padding:9px 14px;min-height:0;border-radius:20px;font-size:14px}.chip.on{background:var(--cy);color:#000;box-shadow:0 0 14px var(--cy)}
+.bar{height:9px;background:var(--dim);border-radius:5px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--mg));box-shadow:0 0 10px var(--cy);transition:width .6s}
+.big{font:800 52px var(--disp);color:var(--cy);text-align:center;text-shadow:0 0 12px var(--cy),0 0 30px rgba(var(--cyr),.5);letter-spacing:.04em}
+.lab{text-align:center;font:500 13px var(--disp);letter-spacing:.25em;color:var(--mg)}
+input{width:100%;background:#000;border:1px solid var(--dim);color:#fff;border-radius:8px;padding:12px;font:600 16px var(--body);margin-bottom:8px}input:focus{outline:none;border-color:var(--cy);box-shadow:0 0 10px rgba(var(--cyr),.4)}
+.it{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--dim)}.it span{flex:1}.it.dn span{text-decoration:line-through;opacity:.45}.it button{min-height:38px;padding:6px 12px}
+.cov{width:min(64vw,260px);aspect-ratio:1;margin:4px auto 12px;border:2px solid var(--cy);border-radius:12px;box-shadow:0 0 24px rgba(var(--cyr),.45);display:flex;align-items:center;justify-content:center;overflow:hidden;font:800 70px var(--disp);color:var(--dim)}.cov img{width:100%;height:100%;object-fit:cover}
+.mt{font:800 21px var(--disp);color:var(--cy);text-align:center;line-height:1.2}.ma{text-align:center;color:var(--mg);font-size:18px;margin-top:4px}
+.th{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-bottom:10px;padding:14px;text-transform:none}.th.on{box-shadow:0 0 18px currentColor inset,0 0 18px currentColor}.sw{display:flex}.sw i{width:26px;height:26px;border-radius:50%;margin-left:-8px;border:2px solid #000}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:rgba(0,0,0,.92);border-top:1px solid var(--cy);box-shadow:0 -4px 24px rgba(var(--cyr),.3);padding-bottom:env(safe-area-inset-bottom);backdrop-filter:blur(8px)}
+nav button{flex:1;border:0;border-radius:0;background:none;font:500 11px var(--disp);letter-spacing:.08em;padding:10px 2px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px}nav button b{font-size:20px}nav button.on{color:var(--cy);text-shadow:0 0 10px var(--cy)}
+#nv{display:none}body.vault #nv{display:flex}#ng{display:none}body.ing #ng{display:flex}
+.panic{width:100%;min-height:92px;font:800 22px var(--disp);letter-spacing:.12em;color:#fff;background:repeating-linear-gradient(45deg,#b00000 0 14px,#7a0000 14px 28px);border:3px solid #ff2a2a;border-radius:14px;box-shadow:0 0 30px #ff0000;animation:pl 1.6s infinite}@keyframes pl{50%{box-shadow:0 0 6px #ff0000}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<div id="scan"></div><div id="toast"></div>
+<div id="hb"><span><i></i>HY300 <span class="m" id="hm">IDLE</span></span><span id="hr">—</span></div>
+<header><div id="ttl">CYBER<i>·</i>HUD</div><div id="lp"></div><div id="sub">CONTROL REMOTO</div></header>
+
+<section class="panel on" id="p-proj">
+ <div class="card"><h3>PROYECTOR</h3><div id="pj"></div></div>
+ <div class="grid" style="margin-bottom:12px"><button onclick="cmd('proj_wake')">☀ Despertar</button><button class="mg" onclick="cmd('proj_sleep')">☾ Suspender</button><button onclick="cmd('proj_reconnect')">⟳ Reconectar</button><button onclick="cmd('proj_hud')">▣ Reabrir HUD</button></div>
+ <div class="card mg"><h3>MODO DE PROYECCIÓN</h3><div class="grid" id="sc"></div><small>COMBAT se activa solo al entrar a una partida de LoL</small></div>
+ <div class="card"><h3>VISTAS LoL · F9 / F10</h3><div class="grid"><button onclick="cmd('hk_next')">⇄ Cambiar (F9)</button><button class="mg" onclick="cmd('view_auto')">⏯ Rotación (F10)</button><button onclick="cmd('view_set',{name:'duel'})">⚔ Duelo 1v1</button><button class="mg" onclick="cmd('view_set',{name:'table'})">▦ Tabla 10</button></div><small id="vs"></small></div>
+ <div class="card mg"><h3>PRUEBA DE BANNERS</h3><div class="grid"><button onclick="cmd('banner_test',{kind:'double'})">Double kill</button><button class="mg" onclick="cmd('banner_test',{kind:'penta'})">Pentakill</button><button onclick="cmd('banner_test',{kind:'baron'})">Barón</button><button class="mg" onclick="cmd('banner_test',{kind:'enemy'})">Rival triple</button></div><small>Se ven en la pared al instante</small></div>
+ <div class="card"><h3>MANDO ADB</h3><div class="grid3"><button onclick="k('vol_down')">Vol −</button><button onclick="k('up')">▲</button><button onclick="k('vol_up')">Vol +</button><button onclick="k('left')">◀</button><button onclick="k('ok')">OK</button><button onclick="k('right')">▶</button><button onclick="k('home')">⌂</button><button onclick="k('down')">▼</button><button onclick="k('back')">↩</button></div><button class="mg" style="width:100%;margin-top:9px" onclick="k('mute')">🔇 Silenciar proyector</button></div>
+ <div class="card"><h3>BATERÍAS · ALMACENAMIENTO</h3><div id="bt"></div>
+  <div class="row" style="flex-wrap:nowrap;margin-top:8px"><select id="sd" style="margin:0;background:#000;color:var(--cy);border:1px solid var(--dim);padding:10px;border-radius:6px"><option value="iphone">iPhone</option><option value="ipad">iPad</option><option value="quest2">Quest 2</option></select><input id="sf" type="number" step="0.1" placeholder="GB libres" style="margin:0"><input id="st" type="number" step="1" placeholder="total" style="margin:0"><button onclick="stoSet()">💾</button></div><small>Atajo opcional: /api/storage?device=iphone&amp;free_gb=40&amp;total_gb=128</small></div>
+ <div class="card mg"><h3>NUBE Y ALMACÉN</h3><div id="cl"></div></div>
+ <div class="card"><h3>IA</h3><div id="ai"></div></div>
+</section>
+
+<section class="panel" id="p-rut">
+ <div class="card"><h3>POMODORO</h3><div class="lab" id="pl"></div><div class="big" id="pc">25:00</div><div class="bar"><i id="pb" style="width:0"></i></div><div class="m" id="pd" style="text-align:center;margin-bottom:10px"></div>
+  <div class="grid"><button onclick="cmd('pomo_toggle')">▶ / ❚❚</button><button class="mg" onclick="cmd('pomo_skip')">Saltar</button></div><button class="mg" style="width:100%;margin-top:9px" onclick="cmd('pomo_reset')">Reiniciar</button></div>
+ <div class="card mg"><h3>TAREAS</h3><div class="row" style="flex-wrap:nowrap"><input id="ti" placeholder="Nueva meta" style="margin:0"><button onclick="add('task_add','ti')">+</button></div><div id="tl"></div></div>
+ <div class="card mg"><h3>RECORDATORIOS · TEMPORIZADORES</h3><input id="ri" placeholder="¿Qué te recuerdo?" style="margin:0 0 8px">
+  <div class="row" style="flex-wrap:nowrap"><input id="rt" type="time" style="margin:0"><button onclick="remAdd('at')">A las</button></div>
+  <div class="row" style="flex-wrap:nowrap;margin-top:8px"><input id="rm" type="number" min="1" max="1440" placeholder="minutos" style="margin:0"><button onclick="remAdd('in')">En</button><button class="mg" onclick="remAdd('every')">Cada</button></div>
+  <label class="m" style="display:block;margin:8px 0"><input type="checkbox" id="rd" checked style="width:auto;margin-right:6px">"A las": repetir a diario</label><div id="rl"></div><small>No te molesta durante una partida: espera a que termine.</small></div>
+ <div class="card"><h3>HÁBITOS · RACHAS</h3><div class="row" style="flex-wrap:nowrap"><input id="hi" placeholder="Nuevo hábito" style="margin:0"><button onclick="add('habit_add','hi')">+</button></div><div id="hl"></div></div>
+</section>
+
+<section class="panel" id="p-snd">
+ <div class="card"><div class="cov" id="cv">♪</div><div class="mt" id="mt">Sin reproducción</div><div class="ma" id="ma"></div><div class="m" id="mal" style="text-align:center"></div>
+  <div class="bar" style="margin-top:14px"><i id="mp" style="width:0"></i></div><div class="row sp m"><span id="m1">0:00</span><span id="m2">0:00</span></div>
+  <div class="grid" style="margin-top:10px"><button onclick="md('prev')">⏮ Anterior</button><button onclick="md('next')">Siguiente ⏭</button><button onclick="md('play')">▶ Play</button><button class="mg" onclick="md('pause')">❚❚ Pause</button></div></div>
+ <div class="card mg"><h3>MUSIC RADAR · NUEVOS</h3><div id="rd"></div></div>
+</section>
+
+<section class="panel" id="p-cin">
+ <div class="card"><h3>CINEMA · YOUTUBE EN LA PARED</h3><input id="yu" placeholder="Pega enlace o ID de YouTube"><button style="width:100%" onclick="yp()">▶ Reproducir en pared</button></div>
+ <div class="card mg"><h3>REPRODUCIENDO</h3><div id="cn"></div>
+  <div class="grid3" style="margin-top:10px"><button onclick="cc('play')">▶</button><button onclick="cc('pause')">❚❚</button><button onclick="cc('unmute')">🔊</button><button onclick="cc('vol_down')">Vol −</button><button onclick="cc('vol_up')">Vol +</button><button class="mg" onclick="cc('mute')">🔇</button></div>
+  <small style="display:block;margin-top:8px">Si el sonido no se activa (bloqueo de autoplay), usa YouTube nativo.</small></div>
+ <div class="card"><h3>FAVORITOS</h3><div id="pr"></div></div>
+ <div class="card mg"><h3>LUZ AMBIENTAL <span id="lv"></span></h3><input type="range" id="lg" min="0" max="100" step="5" onchange="cmd('light',{pct:this.value})"><small>Cinema la baja a 15% solo. Conecta tu luz con LIGHT_WEBHOOK.</small></div>
+ <div class="grid"><button onclick="cmd('cinema_native')">▣ YouTube nativo</button><button class="mg" onclick="cmd('proj_hud')">⟲ Volver al HUD</button></div>
+</section>
+
+<section class="panel" id="p-sty"><div class="card"><h3>TEMAS VISUALES · PARED Y MÓVIL</h3><div id="th"></div></div>
+ <div class="card"><h3>AJUSTES DE LA PARED</h3>
+  <div class="row" style="flex-wrap:wrap"><button class="chip" id="a-h12" onclick="pref('h12',!(S.prefs&&S.prefs.h12))">Hora 12 h (AM/PM)</button><button class="chip" id="a-night" onclick="pref('night_dim',!(S.prefs&&S.prefs.night_dim))">Atenuar de noche</button><button class="chip" id="a-auto" onclick="pref('auto_schedule',!(S.prefs&&S.prefs.auto_schedule))">Escenas por hora</button><button class="chip" onclick="cmd('picks_shuffle')">Otra sugerencia de comida</button></div>
+  <div class="row" style="flex-wrap:nowrap;margin-top:10px"><span class="m">Brillo</span><input type="range" min="10" max="100" id="a-br" style="margin:0" onchange="pref('bright',this.value)"></div>
+  <div class="row" style="flex-wrap:nowrap;margin-top:8px"><span class="m">Rotar escenas cada</span><select id="a-rot" onchange="pref('scene_secs',this.value)" style="margin:0;background:#000;color:var(--cy);border:1px solid var(--dim);padding:10px;border-radius:6px"><option value="0">nunca</option><option value="30">30 s</option><option value="60">1 min</option><option value="120">2 min</option><option value="300">5 min</option></select></div></div>
+ <div class="card mg"><h3>PANELES · MOSTRAR / OCULTAR</h3><div id="secs"></div></div>
+ <div class="card"><h3>SERVIDOR MINECRAFT</h3><div id="mcs"></div><div class="row" style="margin-top:8px"><button onclick="cmd('mc_check')">Comprobar ahora</button><button class="mg" onclick="cmd('feeds_refresh')">Actualizar feeds</button></div></div></section>
+
+<section class="panel" id="p-match">
+ <div class="card"><h3>PARTIDA EN CURSO</h3><div id="gm"></div></div>
+ <div class="card mg"><h3>EVENTOS</h3><div id="gf"></div></div>
+ <div class="card"><h3>RESUMEN</h3><div id="gs"></div></div>
+ <div class="card mg"><h3>GEMINI COACH</h3><div id="gc"></div><div class="row" style="margin-top:8px"><button onclick="cmd('coach_refresh')">↻ Pedir de nuevo</button><button class="mg" onclick="cmd('coach_clear')">Ocultar</button></div></div>
+</section>
+
+<section class="panel" id="p-vault">
+ <div class="card"><h3>⚠ SALA SECRETA · THE VAULT</h3><div class="big" id="vl" style="font-size:34px"></div><div class="lab">ACCESO AUTORIZADO</div></div>
+ <button class="panic" onclick="panic()">☠ PÁNICO / BLACKOUT</button>
+ <div class="grid" style="margin:12px 0"><button onclick="cmd('proj_wake')">Restaurar proyección</button><button class="mg" onclick="closeV()">Cerrar sala</button></div>
+ <div class="card mg"><h3>TELEMETRÍA PRIVADA</h3><div id="vt"></div></div>
+</section>
+
+<nav><button data-t="proj" class="on"><b>◉</b>PROY</button><button data-t="rut"><b>✓</b>RUTINA</button><button data-t="snd"><b>♫</b>SOUND</button><button data-t="cin"><b>▶</b>CINE</button><button data-t="sty"><b>◐</b>ESTILO</button><button data-t="match" id="ng"><b>⚔</b>PARTIDA</button><button data-t="vault" id="nv"><b>☠</b>VAULT</button></nav>
+
+<script>
+let S=null,skew=0,CL=null,AI=null,tab='proj',thm='',v0=false;const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],ca={};
+const put=(id,h)=>{if(ca[id]!==h){ca[id]=h;$('#'+id).innerHTML=h}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nowS=()=>(Date.now()+skew)/1000,p2=n=>String(n).padStart(2,'0'),mm=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+p2(s%60)};
+const hms=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/3600)+':'+p2(Math.floor(s%3600/60))+':'+p2(s%60)};
+let askT=0;const TKG=()=>{try{return localStorage.getItem('tk')||''}catch(e){return ''}};
+async function api(u,o={}){const h=()=>({...(o.headers||{}),'X-Token':TKG()});let r=await fetch(u,{...o,headers:h()});
+ if(r.status===401&&Date.now()-askT>300000){askT=Date.now();const t=prompt('Clave de acceso de CyberHUD (la definiste en el asistente, paso Seguridad)');if(t){try{localStorage.setItem('tk',t)}catch(e){}r=await fetch(u,{...o,headers:h()})}}return r}
+const post=(u,b)=>api(u,{method:'POST',body:JSON.stringify(b)}).then(r=>r.json()).catch(()=>({}));
+const cmd=(c,x={})=>post('/api/cmd',{cmd:c,...x}).then(()=>poll());
+const md=a=>cmd('media',{action:a}),add=(c,i)=>{const e=$('#'+i);if(e.value.trim())cmd(c,{text:e.value});e.value=''};
+function go(t){tab=t;$$('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));scrollTo(0,0)}
+$$('nav button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+/* ---- Sala Secreta: mantener 3 s el título ---- */
+let lp=null;const T=$('#ttl'),LB=$('#lp');
+const stop=()=>{clearTimeout(lp);LB.style.transition='width .2s';LB.style.width='0'};
+T.addEventListener('pointerdown',e=>{e.preventDefault();LB.style.transition='width 3s linear';LB.style.width='100%';lp=setTimeout(openV,3000)});
+['pointerup','pointerleave','pointercancel'].forEach(n=>T.addEventListener(n,stop));T.oncontextmenu=e=>e.preventDefault();
+const vp=(on,pin)=>post('/api/vault-auth',{authorized:on,pin});
+async function openV(){stop();let r=await vp(true);if(r.need_pin){const p=prompt('PIN de la Sala Secreta');if(p===null)return;r=await vp(true,p)}
+ if(r.ok){navigator.vibrate&&navigator.vibrate([60,40,60]);await poll();go('vault')}else alert('Acceso denegado')}
+const closeV=async()=>{await vp(false);await poll()};
+const panic=()=>{if(confirm('¿Apagar la proyección AHORA?'))cmd('panic')};
+/* ---- render ---- */
+const SN={hud:'IDLE',cinema:'CINEMA',focus:'WORKSPACE',words:'PALABRAS',music:'SOUND',art:'GALERÍA',city:'CIUDAD',ia:'IA LOCAL',dev:'DEV'},k=c=>cmd('key',{code:c}),cc=a=>cmd('cinema_ctl',{action:a}),pre=i=>{const p=S.cine_presets[i];cmd('cinema_play',{url:p.url,title:p.title})};
+const yp=()=>{const e=$('#yu');if(e.value.trim()){cmd('cinema_play',{url:e.value.trim()});e.value=''}};let lt=null;
+function rCin(){const c=S.cinema||{},on=c.id||c.list;
+ put('cn',`<div class="m">${on?'EN PARED':'Nada seleccionado'}</div><div class="mt" style="text-align:left;font-size:17px">${esc(c.title||'—')}</div><small>${esc(c.channel||'')}</small>`+((S.proj||{}).native?'<br><span class="pill bad">YOUTUBE NATIVO ACTIVO</span>':''));
+ put('pr',(S.cine_presets||[]).map((p,i)=>`<button class="mg" style="width:100%;margin-bottom:8px;text-align:left" onclick="pre(${i})">▶ ${esc(p.title)}</button>`).join(''));
+ const lg=$('#lg'),L=S.light||{};if(document.activeElement!==lg)lg.value=L.pct??100;$('#lv').textContent=(L.pct??'')+'%'}
+function rHb(){const P=S.proj||{},L=S.light||{};$('#hm').textContent=S.mode==='ingame'?'COMBAT (LoL)':SN[S.scene]||S.scene;$('#hr').textContent=`LUZ ${L.pct??'—'}% · ADB ${P.connected?'OK':'✕'}`}
+function rToast(){const t=S.toast?S.toast.id:0;if(lt===null){lt=t;return}if(t!==lt){lt=t;const e=$('#toast');e.innerHTML=`<b>${esc(S.toast.title)}</b><br>${esc(S.toast.msg)}`;e.classList.add('on');navigator.vibrate&&navigator.vibrate(80);setTimeout(()=>e.classList.remove('on'),6000)}}
+const NM={iphone:'iPhone',quest2:'Quest 2',ipad:'iPad'};
+function rProj(){const P=S.proj||{},pl=(o,l)=>`<span class="pill ${o?'ok':'bad'}">${l}</span>`;
+ put('pj',`<div class="row">${pl(P.connected,'ADB')}${pl(P.awake,P.awake?'DESPIERTO':'DORMIDO')}${pl(P.hud_ago!=null&&P.hud_ago<12,'HUD')}${P.blackout?pl(0,'BLACKOUT'):''}</div><small>${esc(P.target)}${P.err?' · '+esc(P.err):''}</small>`);
+ put('sc',['hud','cinema','focus'].map(n=>`<button class="md ${n==S.scene?'on':''}" onclick="cmd('scene',{name:'${n}'})">${SN[n]}</button>`).join('')+(S.scenes||[]).filter(n=>!['hud','cinema','focus'].includes(n)).map(n=>`<button class="chip ${n==S.scene?'on':''}" onclick="cmd('scene',{name:'${n}'})">${SN[n]||n}</button>`).join(''));
+ put('bt',Object.entries(S.devices||{}).map(([k,d])=>`<div style="margin-bottom:8px"><div class="row sp"><b>${NM[k]||k}</b><span class="m">${d.level==null?'sin datos':Math.round(d.level)+'%'+(d.charging?' ⚡ 100% en '+d.ttf_txt:' · EN BATERÍA')+(((S.storage||{})[k]||{}).free_gb!=null?' · 💾 '+S.storage[k].free_gb+(S.storage[k].total_gb?'/'+S.storage[k].total_gb:'')+' GB':'')}</span></div><div class="bar"><i style="width:${d.level||0}%"></i></div></div>`).join('')+'<small>iPhone/iPad: Atajo de iOS → POST /api/battery</small>');
+ if(CL)put('cl',CL.items.map(c=>`<div style="margin-bottom:8px"><div class="row sp"><b>${esc(c.name)}</b><span class="m">${c.used_gb}/${c.total_gb} GB${c.pct!=null?' · '+c.pct+'%':''}</span></div><div class="bar"><i style="width:${c.pct||0}%"></i></div></div>`).join(''));
+ if(AI){const c=AI.claude,l=c.limited?c.reset_at-nowS():0;put('ai',`<div class="row sp"><b>Gemini</b><span class="pill ${AI.gemini=='ONLINE'?'ok':'bad'}">${AI.gemini}</span></div><div class="row sp" style="margin:10px 0"><b>Claude Free</b><span class="pill ${l>0?'bad':'ok'}">${l>0?hms(l):'LISTO'}</span></div>${l>0?`<small>Reinicia a las ${c.reset_txt}</small>`:''}<div class="grid" style="margin-top:8px"><button class="mg" onclick="ai('limit')">Me quedé sin mensajes</button><button onclick="ai('reset')">Reiniciar</button></div>`)}}
+const ai=a=>post('/api/ai-status',{claude:a}).then(x=>{AI=x;rProj()});
+function rRut(){const f=S.focus||{},m=f.mode||'idle',left=f.running?f.end-nowS():(m=='idle'?f.work:f.left),tot=m=='break'?f.brk:f.work;
+ $('#pl').textContent={idle:'LISTO',work:'ENFOQUE',break:'DESCANSO'}[m]+(m!='idle'&&!f.running?' · PAUSA':'');$('#pc').textContent=mm(left||0);$('#pb').style.width=(m=='idle'?0:100-(left/tot*100))+'%';$('#pd').textContent='Pomodoros: '+(f.done||0);
+ put('tl',(S.tasks||[]).map(t=>`<div class="it ${t.done?'dn':''}"><span>${esc(t.text)}</span><button onclick="cmd('task_toggle',{id:${t.id}})">✓</button><button class="mg" onclick="cmd('task_del',{id:${t.id}})">✕</button></div>`).join('')||'<small>Sin tareas</small>');
+ put('hl',(S.habits||[]).map(h=>`<div class="it ${h.today?'dn':''}"><span>${esc(h.text)}<br><small>🔥 ${h.live} días · récord ${h.best}</small></span><button ${h.today?'disabled style="opacity:.4"':''} onclick="cmd('habit_check',{id:${h.id}})">${h.today?'Hecho':'Hoy'}</button><button class="mg" onclick="cmd('habit_del',{id:${h.id}})">✕</button></div>`).join('')||'<small>Sin hábitos</small>')}
+function rSnd(){const m=S.media;$('#mt').textContent=m?m.title:'Sin reproducción';$('#ma').textContent=m?m.artist:'';$('#mal').textContent=m?m.album:'';
+ const c=$('#cv'),u=m&&m.cover?m.cover:'';if(c.dataset.u!==u){c.dataset.u=u;c.innerHTML=u?`<img src="${u}" alt="">`:'♪'}
+ let p=0;if(m&&m.dur){p=Math.min(m.dur,m.pos+(m.playing?nowS()-m.pos_ts:0));$('#mp').style.width=p/m.dur*100+'%';$('#m1').textContent=mm(p);$('#m2').textContent=mm(m.dur)}
+ put('rd',((S.radar||{}).items||[]).slice(0,6).map(r=>`<div class="it"><span><b>${esc(r.name)}</b><br><small>${esc(r.artist)}</small></span></div>`).join('')||'<small>Sin datos (Apple RSS)</small>')}
+function rSty(){put('th',Object.entries(S.themes||{}).map(([k,t])=>`<button class="th ${k==S.theme?'on':''}" onclick="setTheme('${k}')"><span class="sw">${['--cy','--mg','--dim'].map(v=>`<i style="background:${t.vars[v]}"></i>`).join('')}</span><span>${esc(t.name)}</span></button>`).join(''))}
+function applyTheme(k){const t=(S.themes||{})[k];if(!t)return;thm=k;for(const v in t.vars)document.documentElement.style.setProperty(v,t.vars[v])}
+const setTheme=k=>{S.theme=k;applyTheme(k);rSty();cmd('theme',{name:k})};
+function rVault(){const P=S.proj||{},sy=S.sys||{};$('#vl').textContent=mm(S.vault.left);
+ put('vt',`<div class="it"><span>ADB</span><b>${P.connected?'CONECTADO':'CAÍDO'}</b></div><div class="it"><span>Destino</span><b>${esc(P.target)}</b></div><div class="it"><span>Última señal HUD</span><b>${P.hud_ago==null?'—':P.hud_ago+' s'}</b></div>`+
+ Object.entries(S.devices||{}).map(([k,d])=>`<div class="it"><span>${NM[k]}</span><b>${d.level==null?'—':Math.round(d.level)+'%'} ${d.charging?'⚡':''}</b></div>`).join('')+
+ (AI?`<div class="it"><span>Claude Free</span><b>${AI.claude.limited?hms(AI.claude.reset_at-nowS()):'LISTO'}</b></div>`:'')+
+ (CL?CL.items.filter(c=>c.id=='ssd').map(c=>`<div class="it"><span>SSD local</span><b>${c.pct}%</b></div>`).join(''):'')+
+ Object.entries(sy).filter(([k,v])=>typeof v!='object').slice(0,6).map(([k,v])=>`<div class="it"><span>${esc(k)}</span><b>${esc(typeof v=='number'?Math.round(v*10)/10:v)}</b></div>`).join(''))}
+function rMatch(){const g=S.game,ing=S.mode==='ingame',V=S.view||{};document.body.classList.toggle('ing',ing||!!S.summary);if(tab==='match'&&!ing&&!S.summary)go('proj');
+ $('#vs').textContent='Vista: '+(V.cur==='table'?'tabla':'duelo')+' · rotación '+(V.auto?'auto':'manual')+(ing&&g.aram?' · ARAM: solo tabla':'');
+ if(g){const m=g.me,l=g.lane,df=l?m.cs-l.cs:0;
+  put('gm',`<div class="mt" style="text-align:left">${esc(m.champName)}</div><div class="row sp"><b style="font-size:26px">${m.k}/${m.d}/${m.a}</b><span class="m">Nv ${m.level} · ${m.cs} CS · ${mm(g.time)}</span></div>`+(l?`<div class="row sp" style="margin-top:6px"><span>vs ${esc(l.champName)}</span><b style="color:${df>=0?'var(--cy)':'var(--mg)'}">${df>=0?'+':''}${df} CS</b></div>`:'<small>Sin rival de línea (práctica o ARAM)</small>'));
+  put('gf',(g.feed||[]).slice().reverse().map(e=>`<div class="it"><span style="color:${e.side==='enemy'?'var(--mg)':'var(--cy)'}">${esc(e.txt)}</span><small>${e.t}</small></div>`).join('')||'<small>Sin eventos todavía</small>')}
+ else{put('gm','<small>Sin partida activa</small>');put('gf','<small>—</small>')}
+ const s=S.summary;put('gs',s?`<div class="mt">${s.result==='Win'?'VICTORIA':s.result==='Lose'?'DERROTA':'FIN DE PARTIDA'}</div><div class="row sp"><b>${s.k}/${s.d}/${s.a}</b><span class="m">${s.cs} CS · ${mm(s.dur)}</span></div>${s.lp_delta!=null?`<b style="color:${s.lp_delta>=0?'var(--cy)':'var(--mg)'}">${s.lp_delta>=0?'+':''}${s.lp_delta} LP</b>`:''}`:'<small>Aparece 45 s después de terminar la partida</small>')}
+function rCoach(){const c=S.coach;
+ put('gc',!S.coach_on?'<small>Desactivado: actívalo en Configuración → Inteligencia artificial</small>':!S.coach_key?'<small>Falta la Gemini API Key (Configuración → Inteligencia artificial)</small>':c?`<div class="mt" style="text-align:left;font-size:13px">${esc(c.title)}</div><div style="font-size:14px;line-height:1.4;margin-top:6px">${c.loading?'consultando…':c.error?esc(c.error):esc(c.text).replace(/\n/g,'<br>')}</div>`:'<small>Aparece al empezar una partida. Es una sugerencia, no una verdad.</small>')}
+function rRem(){put('rl',(S.reminders||[]).map(r=>`<div class="it"><span>${esc(r.text)} <small>${esc(r.label)}</small></span><button class="mg" onclick="cmd('rem_del',{id:${r.id}})">✕</button></div>`).join('')||'<small>Sin recordatorios</small>')}
+function remAdd(kind){const t=$('#ri').value.trim();if(!t)return;cmd('rem_add',{kind,text:t,time:$('#rt').value,minutes:+$('#rm').value,daily:$('#rd').checked});$('#ri').value=''}
+function stoSet(){const f=$('#sf').value;if(f==='')return;cmd('storage_set',{device:$('#sd').value,free_gb:f,total_gb:$('#st').value});$('#sf').value=''}
+function pref(k,v){cmd('pref_set',{key:k,value:v})}
+function rSet(){const P=S.prefs||{},on=(id,v)=>{const e=$('#'+id);if(e)e.classList.toggle('on',!!v)};on('a-h12',P.h12);on('a-night',P.night_dim);on('a-auto',P.auto_schedule);
+ const br=$('#a-br');if(br&&document.activeElement!==br)br.value=P.bright==null?100:P.bright;const ro=$('#a-rot');if(ro&&document.activeElement!==ro)ro.value=String(P.scene_secs||0);
+ const grp={};(S.sec_list||[]).forEach(s=>(grp[s.scene]=grp[s.scene]||[]).push(s));
+ put('secs',Object.entries(grp).map(([g,l])=>`<div class="m" style="margin:8px 0 4px">${esc(g)}</div><div class="row" style="flex-wrap:wrap">${l.map(s=>`<button class="chip ${(P.hidden||[]).includes(s.id)?'':'on'}" onclick="cmd('sec_toggle',{id:'${s.id}'})">${esc(s.label)}</button>`).join('')}</div>`).join(''));
+ const m=(S.feeds||{}).mc||{};put('mcs',!m.configured?'<small>Sin configurar: abre Configuración → Servidores en el icono de CyberHUD</small>':`<div class="row sp"><b style="color:${m.online?'var(--cy)':'var(--mg)'}">${m.online?'ONLINE':'OFFLINE'}</b><span class="m">${m.online?m.players+'/'+m.max+' jugadores · '+m.ms+' ms · '+esc(m.version||''):''}</span></div>${m.ptero?`<small>Pterodactyl: ${esc(m.ptero.state)}${m.ptero.cpu!=null?' · CPU '+m.ptero.cpu+'% · RAM '+m.ptero.mem_mb+' MB':''}</small>`:''}`)}
+async function poll(){try{const t0=Date.now();S=await(await fetch('/state.json',{cache:'no-store'})).json();skew=S.server_time*1000-(t0+Date.now())/2;
+ if(S.theme!==thm)applyTheme(S.theme);const vo=!!(S.vault&&S.vault.open);document.body.classList.toggle('vault',vo);if(vo&&!v0)go('vault');if(!vo&&v0&&tab=='vault')go('proj');v0=vo;
+ rProj();rRut();rSnd();rSty();rCin();rHb();rToast();rMatch();rCoach();rRem();rSet();if(vo)rVault()}catch(e){}}
+const slow=async()=>{try{const a=await api('/api/cloud');if(a.ok)CL=await a.json();const b=await api('/api/ai-status');if(b.ok)AI=await b.json()}catch(e){}};
+setInterval(poll,2000);setInterval(slow,20000);slow().then(poll);setInterval(()=>{if(S){rRut();rSnd();if(AI)rProj()}},1000);
+</script></body></html>

@@ -1,0 +1,14 @@
+datos/
+capturas/
+__pycache__/
+*.pyc
+resultado_pruebas.txt
+datos-demo/
+node_modules/
+construido/
+modulos/cyberhud/tele/firma.jks
+modulos/cyberhud/tele/build/
+modulos/cyberhud/adb/
+*.parte
+.env
+*.jks

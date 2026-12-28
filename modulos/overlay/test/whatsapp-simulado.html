@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><title>WhatsApp</title>
+<style>
+body{margin:0;font:15px sans-serif;background:#111b21;color:#e9edef}
+#app,.w{height:100vh}.w{min-width:748px;display:flex;position:relative}
+.w>header{width:64px;background:#202c33}.l{flex:0 0 40%;max-width:40%}.r{flex:0 0 60%}
+#main{height:100vh;display:flex;flex-direction:column;background:#0b141a}
+#main header,#main footer{background:#202c33;padding:12px}.m{flex:1;padding:12px}
+.b{background:#202c33;border-radius:8px;padding:8px 10px;margin:6px 0;width:fit-content}.y{background:#005c4b;margin-left:auto}
+#caja{background:#2a3942;border-radius:8px;padding:9px;outline:0;min-height:18px}
+</style>
+<div id="app"><div class="w"><header>nav</header>
+<div class="l"><div id="side"><header>Chats</header><p>Ana</p><p>Luis</p></div></div>
+<div class="r"><div id="main"><header><span dir="auto">Ana</span></header><div class="m"><div class="b y message-out"><div data-pre-plain-text="[12:00, 27/12/2026] Yo: "><span class="selectable-text">Última y ya</span></div></div><div class="b message-in"><div data-pre-plain-text="[12:01, 27/12/2026] Ana: "><span class="selectable-text">¿Sales del LoL?</span></div></div></div>
+<footer><div id="caja" contenteditable="true" role="textbox"></div><button aria-label="Enviar" id="env" style="display:none">&gt;</button></footer></div></div></div></div>
+<script>
+window.enviados=[];window.escapes=0;
+const c=document.getElementById('caja');
+const env=document.getElementById('env');c.addEventListener('input',()=>{env.style.display=c.innerText.trim()?'':'none'});
+const mandar=()=>{const t=c.innerText.trim();if(!t)return;
+setTimeout(()=>{enviados.push(t);const d=document.createElement('div');d.className='b y message-out';const s=document.createElement('span');s.className='selectable-text';s.textContent=t;d.append(s);document.querySelector('.m').append(d);c.innerHTML='';env.style.display='none';},80)};
+env.addEventListener('click',mandar);c.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();mandar()}});
+addEventListener('keydown',e=>{if(e.key==='Escape')escapes++});
+</script>

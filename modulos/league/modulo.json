@@ -1,0 +1,13 @@
+{
+  "id": "league", "nombre": "League Bridge", "version": "1.0.0", "tipo": "league", "icono": "juego",
+  "descripcion": "Estado, selección y chats del cliente de League of Legends.",
+  "requisitos": "Windows, League of Legends abierto y el puente en marcha.",
+  "permisos": {
+    "controlar": {"texto": "Buscar, aceptar y elegir cuando tú lo ordenes", "defecto": true},
+    "leer_chats": {"texto": "Leer conversaciones de League para prepararte respuestas", "defecto": false},
+    "movil": {"texto": "Abrir el puente a tu Wi-Fi para usarlo desde el celular (sin cifrar)", "defecto": false}
+  },
+  "emite": ["conexion", "fase", "partida_encontrada", "turno", "invitacion", "chat_sin_leer"],
+  "recibe": [],
+  "catalogo": "ultron/herramientas.json"
+}

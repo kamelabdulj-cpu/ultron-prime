@@ -1,0 +1,72 @@
+{
+  "hotkeys": {
+    "escribir": "F8",
+    "verFijo": "F9",
+    "siguientePanel": "F10"
+  },
+  "ventana": {
+    "esquina": "abajo-izquierda",
+    "margenX": 12,
+    "margenY": 12,
+    "ancho": 400,
+    "alto": 460,
+    "opacidad": 1
+  },
+  "alEnviar": "volver",
+  "enterVacioCierra": true,
+  "clicFueraCierra": true,
+  "mostrarAlLlegarMensajeSegundos": 0,
+  "cerrarPanelesTrasMinutos": 5,
+  "usarGPU": true,
+  "notificacionesWindows": false,
+  "permitirMicrofono": false,
+  "paneles": [
+    {
+      "id": "whatsapp",
+      "nombre": "WhatsApp",
+      "url": "https://web.whatsapp.com/",
+      "precargar": true,
+      "zoom": 0.85,
+      "compacto": true,
+      "cajaDeTexto": [
+        "#main footer [contenteditable='true']",
+        "#main [contenteditable='true'][role='textbox']"
+      ],
+      "mensajes": {
+        "fila": "#main .message-in, #main .message-out",
+        "mio": ".message-out",
+        "texto": "span.selectable-text, [data-pre-plain-text]",
+        "chat": "#main header span[dir='auto']",
+        "enviar": "#main footer button[aria-label='Enviar'], #main footer button[aria-label='Send'], #main footer [data-icon*='send']"
+      }
+    },
+    {
+      "id": "discord",
+      "nombre": "Discord",
+      "url": "https://discord.com/channels/@me",
+      "precargar": false,
+      "zoom": 0.8,
+      "cajaDeTexto": [
+        "main form [role='textbox'][contenteditable='true']"
+      ]
+    },
+    {
+      "id": "telegram",
+      "nombre": "Telegram",
+      "url": "https://web.telegram.org/a/",
+      "precargar": false,
+      "zoom": 0.85,
+      "cajaDeTexto": [
+        "#editable-message-text",
+        ".input-message-input[contenteditable='true']"
+      ],
+      "mensajes": {
+        "fila": "#MiddleColumn .Message",
+        "mio": ".own",
+        "texto": ".text-content",
+        "chat": "#MiddleColumn .MiddleHeader .fullName",
+        "enviar": "#MiddleColumn button.send"
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "ultron-overlay",
+  "productName": "Ultron Overlay",
+  "version": "1.0.0",
+  "description": "Ventana superpuesta con WhatsApp (y otras webs) para usar mientras juegas, controlada con hotkeys.",
+  "main": "src/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "electron test/smoke.js",
+    "build": "electron-builder --win dir"
+  },
+  "dependencies": {
+    "koffi": "^3.5.1"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "local.ultron.overlay",
+    "files": [
+      "src/**/*",
+      "config.default.json",
+      "package.json"
+    ],
+    "win": {
+      "target": "dir"
+    }
+  }
+}

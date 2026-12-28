@@ -1,0 +1,32 @@
+ULTRON PRIME 3.0
+
+INSTALAR
+Descomprime la carpeta y abre INSTALAR.bat. Descarga unos 190 MB de las páginas oficiales y comprueba cada archivo.
+No necesita administrador, Python ni Node. Si Windows avisa de un editor desconocido: Más información > Ejecutar de todas formas.
+
+MODELOS
+Abre ULTRON, entra en Modelos y pulsa "Instalar todo lo recomendado". Si se corta, sigue donde quedó.
+
+PRIMEROS PASOS
+1. Ajustes: pega una clave gratuita de console.groq.com o aistudio.google.com, pulsa Guardar ajustes y luego Probar.
+2. Voz: con el modelo instalado, pulsa Escuchar siempre. Empieza cada orden con "Tron".
+3. Mensajes: Abrir el Overlay, F8 y escanea el QR de WhatsApp.
+4. Juego: Iniciar, con League abierto.
+5. Seguridad: Guardar informe. Queda en Documentos\ULTRON\informe_diagnostico.txt.
+
+CERRAR
+La X cierra la ventana y ULTRON sigue en la bandeja. "Apagar ULTRON", en la bandeja o en Ajustes, detiene todo.
+Ctrl+Alt+U abre el panel flotante desde cualquier programa.
+
+ACTUALIZAR
+Descarga la versión nueva y abre su INSTALAR.bat. Guarda aparte la versión anterior y no toca tus datos ni tus modelos.
+
+RECUPERAR
+Si el núcleo falla, ULTRON lo reinicia. Si no puede, muestra el error y un botón Reconectar.
+Datos: %LOCALAPPDATA%\ULTRON\datos. Copias diarias de la memoria: datos\copias (se guardan 7).
+Para restaurar: apaga ULTRON y copia una de ellas sobre datos\memoria.db.
+
+PRIVACIDAD
+La voz se procesa en tu PC. En los modos en línea, tus mensajes y los recuerdos relacionados van al proveedor del modelo.
+Las claves se cifran con tu cuenta de Windows. La memoria no está cifrada.
+El Overlay solo comunica a ULTRON cuántos mensajes hay, nunca su contenido.

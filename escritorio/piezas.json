@@ -1,0 +1,192 @@
+[
+ {
+  "nombre": "Electron 45.5.0",
+  "url": "https://github.com/electron/electron/releases/download/v45.5.0/electron-v45.5.0-win32-x64.zip",
+  "bytes": 158528093,
+  "algoritmo": "SHA256",
+  "huella": "20155c8b8aa5b1f575f3757bdf21490e0bac2f19a65a26ce9ba99bcf9f2c69bd",
+  "destino": "",
+  "quitar": 0,
+  "solo": ""
+ },
+ {
+  "nombre": "Python 3.13.17",
+  "url": "https://api.nuget.org/v3-flatcontainer/python/3.13.17/python.3.13.17.nupkg",
+  "bytes": 14826465,
+  "algoritmo": "SHA512",
+  "huella": "0e667928bb4f19573c6cd88f65133b2e07b243a5c716f335b56aa66bb9ec6f82328256d22c3a29e23a0276ac5c6a6d786211feab524890ad1e56629196c6b29c",
+  "destino": "resources/python",
+  "quitar": 1,
+  "solo": "tools"
+ },
+ {
+  "nombre": "whisper.cpp 1.9.2",
+  "url": "https://github.com/ggml-org/whisper.cpp/releases/download/v1.9.2/whisper-bin-x64.zip",
+  "bytes": 8194445,
+  "algoritmo": "SHA256",
+  "huella": "49dcc16de826f20bd53d44f947a1ae49dfa81f86cad67a64d80820cb192d674a",
+  "destino": "resources/whisper",
+  "quitar": 1,
+  "solo": ""
+ },
+ {
+  "nombre": "koffi",
+  "url": "https://registry.npmjs.org/koffi/-/koffi-3.5.1.tgz",
+  "bytes": 0,
+  "algoritmo": "SHA512",
+  "huella": "a429978e77f429059dd1bea65304223744607f90c1a8a8820c76bfcf134316e408393838d8664f49736884447f92fc193452b12d7985673e05aefef856c60e92",
+  "destino": "resources/nucleo/modulos/overlay/node_modules/koffi",
+  "quitar": 1,
+  "solo": ""
+ },
+ {
+  "nombre": "@koromix/koffi-win32-x64",
+  "url": "https://registry.npmjs.org/@koromix/koffi-win32-x64/-/koffi-win32-x64-3.5.1.tgz",
+  "bytes": 0,
+  "algoritmo": "SHA512",
+  "huella": "6d0ba6f7080429140a94c49175bb7600c14ed784892e03aa2a225476840bc105eed50c7d9db8fc94055ecdac8393af196d2488f82c972d0629d0f0f6388d3aca",
+  "destino": "resources/nucleo/modulos/overlay/node_modules/@koromix/koffi-win32-x64",
+  "quitar": 1,
+  "solo": ""
+ },
+ {
+  "nombre": "ADB de Android 37.0.4",
+  "url": "https://dl.google.com/android/repository/platform-tools_r37.0.4-win.zip",
+  "bytes": 8186951,
+  "algoritmo": "SHA1",
+  "huella": "1f41bf0a29e264e62226a9800c7e5b7c0f2b39e8",
+  "destino": "resources/nucleo/modulos/cyberhud/adb",
+  "quitar": 1,
+  "solo": ""
+ },
+ {
+  "nombre": "aiohttp-3.14.5-cp313-cp313-win_amd64.whl",
+  "url": "https://files.pythonhosted.org/packages/8d/d0/8eca2c65aa467320990d78fb2005f38ed3588944280c39ff9deb6423fef1/aiohttp-3.14.5-cp313-cp313-win_amd64.whl",
+  "bytes": 505985,
+  "algoritmo": "SHA256",
+  "huella": "d05e94cdfe0d15d0206f970722d2554780ce562787b21b218b275447f8751319",
+  "destino": "resources/python/Lib/site-packages",
+  "quitar": 0,
+  "solo": ""
+ },
+ {
+  "nombre": "psutil-7.2.2-cp37-abi3-win_amd64.whl",
+  "url": "https://files.pythonhosted.org/packages/b4/90/e2159492b5426be0c1fef7acba807a03511f97c5f86b3caeda6ad92351a7/psutil-7.2.2-cp37-abi3-win_amd64.whl",
+  "bytes": 137737,
+  "algoritmo": "SHA256",
+  "huella": "eb7e81434c8d223ec4a219b5fc1c47d0417b12be7ea866e24fb5ad6e84b3d988",
+  "destino": "resources/python/Lib/site-packages",
+  "quitar": 0,
+  "solo": ""
+ },
+ {
+  "nombre": "qrcode-8.3.1-py3-none-any.whl",
+  "url": "https://files.pythonhosted.org/packages/cb/3b/1d8a6af6db744ba52478a23957c081691a16276bd81543abf99635b64ad1/qrcode-8.3.1-py3-none-any.whl",
+  "bytes": 68622,
+  "algoritmo": "SHA256",
+  "huella": "2676ce398e63997f1b56398940dd7371188de4953c6443f42f4d039f17a0f905",
+  "destino": "resources/python/Lib/site-packages",
+  "quitar": 0,
+  "solo": ""
+ },
+ {
+  "nombre": "aiohappyeyeballs-2.7.1-py3-none-any.whl",
+  "url": "https://files.pythonhosted.org/packages/71/43/1947f06babed6b3f1d7f38b0c767f52df66bfb2bc10b468c4a7de9eceff2/aiohappyeyeballs-2.7.1-py3-none-any.whl",
+  "bytes": 15038,
+  "algoritmo": "SHA256",
+  "huella": "9243213661e29250eb41368e5daa826fc017156c3b8a11440826b2e3ed376472",
+  "destino": "resources/python/Lib/site-packages",
+  "quitar": 0,
+  "solo": ""
+ },
+ {
+  "nombre": "aiosignal-1.4.0-py3-none-any.whl",
+  "url": "https://files.pythonhosted.org/packages/fb/76/641ae371508676492379f16e2fa48f4e2c11741bd63c48be4b12a6b09cba/aiosignal-1.4.0-py3-none-any.whl",
+  "bytes": 7490,
+  "algoritmo": "SHA256",
+  "huella": "053243f8b92b990551949e63930a839ff0cf0b0ebbe0597b0f3fb19e1a0fe82e",
+  "destino": "resources/python/Lib/site-packages",
+  "quitar": 0,
+  "solo": ""
+ },
+ {
+  "nombre": "attrs-26.1.0-py3-none-any.whl",
+  "url": "https://files.pythonhosted.org/packages/64/b4/17d4b0b2a2dc85a6df63d1157e028ed19f90d4cd97c36717afef2bc2f395/attrs-26.1.0-py3-none-any.whl",
+  "bytes": 67548,
+  "algoritmo": "SHA256",
+  "huella": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309",
+  "destino": "resources/python/Lib/site-packages",
+  "quitar": 0,
+  "solo": ""
+ },
+ {
+  "nombre": "frozenlist-1.8.0-cp313-cp313-win_amd64.whl",
+  "url": "https://files.pythonhosted.org/packages/d8/cf/174c91dbc9cc49bc7b7aab74d8b734e974d1faa8f191c74af9b7e80848e6/frozenlist-1.8.0-cp313-cp313-win_amd64.whl",
+  "bytes": 43882,
+  "algoritmo": "SHA256",
+  "huella": "878be833caa6a3821caf85eb39c5ba92d28e85df26d57afb06b35b2efd937231",
+  "destino": "resources/python/Lib/site-packages",
+  "quitar": 0,
+  "solo": ""
+ },
+ {
+  "nombre": "multidict-7.3.0-cp313-cp313-win_amd64.whl",
+  "url": "https://files.pythonhosted.org/packages/73/02/50969a9be85d5ff331eb1d7c1e33722dcce68a397659c1bc0355785f1143/multidict-7.3.0-cp313-cp313-win_amd64.whl",
+  "bytes": 97818,
+  "algoritmo": "SHA256",
+  "huella": "92a709f25e90ae4e9e90345a508d65a71f3201b6fb31b3fd0ed0b055d9826e08",
+  "destino": "resources/python/Lib/site-packages",
+  "quitar": 0,
+  "solo": ""
+ },
+ {
+  "nombre": "propcache-0.5.4-cp313-cp313-win_amd64.whl",
+  "url": "https://files.pythonhosted.org/packages/01/bc/e0a7b84af04ec02d73a48aa71f091e1e4a2107e3074b7ce12195b66901f4/propcache-0.5.4-cp313-cp313-win_amd64.whl",
+  "bytes": 45342,
+  "algoritmo": "SHA256",
+  "huella": "0c889f6fa84957bc7e8b4eab71fd16a0455068d5045e3aa40c733071d2b2fd77",
+  "destino": "resources/python/Lib/site-packages",
+  "quitar": 0,
+  "solo": ""
+ },
+ {
+  "nombre": "yarl-1.25.1-cp313-cp313-win_amd64.whl",
+  "url": "https://files.pythonhosted.org/packages/3a/8f/4db01cef62caff0d7a4593ed694fb8a41a27a11158cab80d290221f13e57/yarl-1.25.1-cp313-cp313-win_amd64.whl",
+  "bytes": 101945,
+  "algoritmo": "SHA256",
+  "huella": "1f51020b2eb8a003c84925638ec63c21a750a4bddd3a22ec8eac6a742dadf1b9",
+  "destino": "resources/python/Lib/site-packages",
+  "quitar": 0,
+  "solo": ""
+ },
+ {
+  "nombre": "idna-3.22-py3-none-any.whl",
+  "url": "https://files.pythonhosted.org/packages/30/a7/caf58945e4b58d65a2e1600a58874c054186ed409c4ea39de423a0862dcb/idna-3.22-py3-none-any.whl",
+  "bytes": 70668,
+  "algoritmo": "SHA256",
+  "huella": "31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4",
+  "destino": "resources/python/Lib/site-packages",
+  "quitar": 0,
+  "solo": ""
+ },
+ {
+  "nombre": "colorama-0.4.6-py2.py3-none-any.whl",
+  "url": "https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl",
+  "bytes": 25335,
+  "algoritmo": "SHA256",
+  "huella": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6",
+  "destino": "resources/python/Lib/site-packages",
+  "quitar": 0,
+  "solo": ""
+ },
+ {
+  "nombre": "certifi-2026.11.20-py3-none-any.whl",
+  "url": "https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl",
+  "bytes": 127913,
+  "algoritmo": "SHA256",
+  "huella": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+  "destino": "resources/python/Lib/site-packages",
+  "quitar": 0,
+  "solo": ""
+ }
+]
