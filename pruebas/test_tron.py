@@ -451,8 +451,9 @@ class IALocal(Comun):
         local.E["uso"] = time.time() - local.INACTIVA - 1; local.vigilar(); self.assertFalse(local.viva())
 
     def test_league_la_apaga_y_no_deja_encenderla(self):
-        local.encender(); contexto.ESTADO["procesos"] = {"leagueclient.exe"}; local.vigilar(); self.assertFalse(local.viva())
-        self.assertIn("League está abierto", cerebro.atender("explícame la fotosíntesis")["text"]); self.assertFalse(local.viva())
+        local.encender(); contexto.ESTADO["procesos"] = {"leagueclient.exe", "riot client.exe"}; local.vigilar(); self.assertTrue(local.viva()); self.assertTrue(local.puede()[0])   # el cliente no la apaga
+        contexto.ESTADO["procesos"] = {"leagueclient.exe", "league of legends.exe"}; local.vigilar(); self.assertFalse(local.viva())
+        self.assertIn("partida de League", cerebro.atender("explícame la fotosíntesis")["text"]); self.assertFalse(local.viva())
 
     PNG = b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR" + (4).to_bytes(4, "big") + (3).to_bytes(4, "big") + b"\x08\x02\0\0\0"
 
@@ -505,7 +506,7 @@ class IALocal(Comun):
         self.assertIn("solo conversa", cerebro.atender("usa la IA sin restricciones")["text"])
         r = cerebro.atender("explícame la fotosíntesis"); self.assertEqual((r["via"], "libre herramientas=0" in r["text"]), ("qwen_libre", True))
         self.assertIn("normal", cerebro.razonar("resume algo", autonoma=True)["text"])  # un agente nunca usa el otro
-        self.claves("groq"); contexto.ESTADO["procesos"] = {"leagueclient.exe"}
+        self.claves("groq"); contexto.ESTADO["procesos"] = {"league of legends.exe"}
         r = cerebro.atender("explícame la fotosíntesis"); self.assertIn("sin restricciones no está disponible", r["text"]); self.assertEqual(VISTO, [])
         cerebro.atender("vuelve a la ia normal"); self.assertFalse(local.libre())
 

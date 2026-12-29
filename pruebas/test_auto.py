@@ -125,8 +125,8 @@ class Auto(Base):
         base.set_config(parada=True); self.assertEqual({x["nombre"]: x for x in auto.capacidades()}["Memoria, notas y recordatorios"]["estado"], "sin permiso")
 
     def test_sin_modelo_da_los_datos_que_tiene(self):
-        contexto.ESTADO["procesos"] = {"leagueclient.exe"}
-        t = cerebro.atender("hazme un repaso de cuántos modelos de IA locales hay en mi disco y cuál pesa más")["text"]; self.assertIn("League está abierto", t); self.assertIn("Tienes 2 modelos", t)
+        contexto.ESTADO["procesos"] = {"league of legends.exe"}
+        t = cerebro.atender("hazme un repaso de cuántos modelos de IA locales hay en mi disco y cuál pesa más")["text"]; self.assertIn("partida de League", t); self.assertIn("Tienes 2 modelos", t)
         self.assertNotIn("Lo que sí puedo leer", cerebro.atender("explícame la fotosíntesis")["text"])
 
     def test_el_modelo_recibe_los_datos_sin_tener_que_pedirlos(self):

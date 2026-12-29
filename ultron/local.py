@@ -1,4 +1,4 @@
-"""IA local (llama.cpp): ULTRON la enciende al necesitarla y la apaga sola. Nunca convive con League: ocupa casi toda la memoria."""
+"""IA local (llama.cpp): ULTRON la enciende al necesitarla y la apaga sola. Nunca convive con una partida de League: ocupa casi toda la memoria."""
 import http.client, json, os, select, subprocess, threading, time, urllib.error, urllib.request
 from pathlib import Path
 from . import memoria
@@ -7,7 +7,7 @@ from .base import DATA, WIN, carpeta_modelos, config, load, save, set_config
 PUERTO = 8080
 MODELOS = {"normal": "Qwen4-35B-A3B-UD-Q2_K_XL-00001-of-00002.gguf", "libre": "Qwen4-35B-A3B-abliterated-UD-Q2_K_XL-00001-of-00002.gguf"}
 NOMBRES = {"normal": "normal", "libre": "sin restricciones"}
-LEAGUE = {"league of legends.exe", "leagueclient.exe"}
+LEAGUE = {"league of legends.exe"}   # la partida; el cliente abierto no estorba, y si falta memoria lo dice MINIMO_LIBRE
 MINIMO_LIBRE = 8 << 30   # con menos, Windows empieza a usar el disco y se congela todo
 INACTIVA = 600           # segundos sin uso antes de apagarla
 E = {"proc": None, "modelo": "", "uso": 0.0, "error": "", "ocupada": "", "encendiendo": False, "cortar": False, "de": "", "ceder": False, "vision": False, "prestada": False}
@@ -91,7 +91,7 @@ def puede(cual="normal"):
     if not (carpeta() / "llama.cpp" / "llama-server.exe").is_file() or not archivo(cual).is_file():
         return False, "no está instalada; puedes instalarla en Modelos"
     if LEAGUE & _procesos():
-        return False, "League está abierto y no cabe en la memoria a la vez"
+        return False, "hay una partida de League en marcha y no cabe en la memoria a la vez"
     if E["ocupada"]:
         return False, "está ocupada " + E["ocupada"]
     return True, "encendida" if viva() and E["modelo"] == cual else "se enciende sola al usarla"
@@ -113,7 +113,7 @@ def encender(cual="normal", vision=False):
                 return
             raise NoPuede("ya tienes abierta otra IA en una ventana aparte. Ciérrala para que ULTRON use la suya")
         if LEAGUE & _procesos(True):
-            raise NoPuede("League está abierto y no cabe en la memoria a la vez")
+            raise NoPuede("hay una partida de League en marcha y no cabe en la memoria a la vez")
         if not archivo(cual).is_file():
             raise NoPuede("no está instalada; puedes instalarla en Modelos")
         apagar()
@@ -204,7 +204,7 @@ def vigilar():
     if not viva():
         return
     if LEAGUE & _procesos():
-        apagar("se abrió League")
+        apagar("empezó una partida de League")
     elif not E["encendiendo"] and not E["ocupada"] and time.time() - E["uso"] > INACTIVA:
         apagar("sin uso")
 

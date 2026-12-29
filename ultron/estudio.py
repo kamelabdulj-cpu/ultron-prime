@@ -297,7 +297,7 @@ def _adaptador(d, trabajo, limite=1800, avance=None):
                 if avance and _cancelar.is_set():
                     raise Cancelado
                 if avance and local.LEAGUE & local._procesos():
-                    raise RuntimeError("se abrió League y hacía falta la memoria. La versión anterior sigue ahí; vuelve a pedirlo al terminar")
+                    raise RuntimeError("empezó una partida de League y hacía falta la memoria. La versión anterior sigue ahí; vuelve a pedirlo al terminar")
                 if time.time() > tope:
                     raise RuntimeError("tardó demasiado")
                 try:
@@ -708,7 +708,7 @@ def manual(**d):
     traducir = bool(d.get("traducir", True) and paso["positivo"] and paso["tecnica"] != "ajuste")
     if not _turno.acquire(blocking=False):
         raise RuntimeError("todavía estoy con el cambio anterior.")
-    ok, motivo = local.puede(ia()) if traducir else (False, "se está usando para otra cosa") if local.E["ocupada"] else (False, "League está abierto y necesita la memoria") if paso["tecnica"] != "ajuste" and local.LEAGUE & local._procesos() else (True, "")
+    ok, motivo = local.puede(ia()) if traducir else (False, "se está usando para otra cosa") if local.E["ocupada"] else (False, "hay una partida de League en marcha y necesita la memoria") if paso["tecnica"] != "ajuste" and local.LEAGUE & local._procesos() else (True, "")
     if not ok:
         _turno.release()
         raise RuntimeError(("la IA que traduce no está disponible: " if traducir else "ahora no puedo: ") + motivo + ".")

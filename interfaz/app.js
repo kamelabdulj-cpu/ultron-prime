@@ -165,7 +165,7 @@ const SEC = {
   ia: ['IA local', async (P) => {
     const L = S.ia_local, ord = (t) => async () => { mensaje('Un momento.'); const r = await api('command', { text: t }); mensaje(r.text); await sondear(); ir('ia'); }, D3 = await api('modelos3d'), w = D3.trabajo;
     const c = lista([['normal', 'Normal: conversa y hace acciones'], ['libre', 'Sin restricciones: solo conversa']], L.charla); c.onchange = () => ord(c.value === 'libre' ? 'usa la ia sin restricciones' : 'vuelve a la ia normal')();
-    meter(P, cab('IA local', 'Qwen4 funciona en este PC, sin internet ni claves. ULTRON la enciende al necesitarla y la apaga tras 10 minutos sin uso o al abrir League.'),
+    meter(P, cab('IA local', 'Qwen4 funciona en este PC, sin internet ni claves. ULTRON la enciende al necesitarla y la apaga tras 10 minutos sin uso o al empezar una partida de League.'),
       h('p', { className: 'turno' }, L.encendiendo ? 'Encendiendo' : L.viva ? 'Encendida' + (L.modelo === 'libre' ? ', sin restricciones' : '') : L.ok ? 'Apagada' : 'No disponible'), h('p', {}, L.ocupada ? 'Ocupada ' + L.ocupada + '.' : !L.ok ? `Motivo: ${L.motivo}.` : L.error ? `Último problema: ${L.error}.` : L.viva ? 'Ahora mismo ocupa casi toda la memoria.' : 'Tarda unos 15 segundos en encenderse.'),
       h('div', { className: 'bot' }, L.viva ? boton('Apagar y liberar memoria', ord('apaga la ia local')) : L.ok && !L.encendiendo && boton('Encender ahora', ord('enciende la ia local'), 'p')),
       h('div', { className: 'dos', style: 'margin-top:14px' }, campo('Conversar con', c)));
