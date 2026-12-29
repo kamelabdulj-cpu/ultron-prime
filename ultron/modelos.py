@@ -6,8 +6,9 @@ from . import avisos, estudio, local
 from .base import DATA, WIN, carpeta_modelos, config, set_config
 
 HF, GH = "https://huggingface.co/", "https://github.com/"
+# Cada enlace lleva la versión exacta que corresponde a su huella: con «main», si el autor cambia el archivo, la descarga nunca coincide.
 LLAMA = GH + "ggml-org/llama.cpp/releases/download/b13738/"
-QWEN, LIBRE = HF + "unsloth/Qwen4-35B-A3B-GGUF/resolve/main/", HF + "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF/resolve/main/UD-Q2_K_XL/"
+QWEN, LIBRE = HF + "unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/", HF + "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF/resolve/f0341d188c5a9b7b1189705216afc071a94646c7/UD-Q2_K_XL/"
 FOOOCUS = "ae05379cc97bc4361ec8b4ec90193dab21be763f"   # Fooocus 2.5.5
 MARGEN = 5 << 30         # lo que se deja libre en el disco para que Windows no sufra
 INTENTOS = 8
@@ -40,12 +41,12 @@ PIEZAS = {
                   {"abrir": "7z", "raiz": "Fooocus_win64_2-5-0", "prueba": "python_embeded/python.exe", "abierto": 6_000_000_000}),
     "fooocus_al_dia": _p("Fooocus-2.5.5.zip", f"https://codeload.github.com/lllyasviel/Fooocus/zip/{FOOOCUS}", 0, None, lambda: _fo(),
                          {"abrir": "zip", "raiz": f"Fooocus-{FOOOCUS}", "listo": lambda: estudio.version_fooocus() == "2.5.5"}),
-    "juggernaut": _red("juggernautXL_v8Rundiffusion.safetensors", HF + "lllyasviel/fav_models/resolve/main/fav/juggernautXL_v8Rundiffusion.safetensors", 7105348592, "aeb7e9e6897a1e58b10494bd989d001e3d4bc9b634633cd7b559838f612c2867", "checkpoints"),
-    "relleno": _red("inpaint_v26.fooocus.patch", HF + "lllyasviel/fooocus_inpaint/resolve/main/inpaint_v26.fooocus.patch", 1323362033, "f8657a025104e22d70f9c060635d8e8c2196f433871a2f68dc40abd2171f0d59", "inpaint"),
-    "relleno2": _red("fooocus_inpaint_head.pth", HF + "lllyasviel/fooocus_inpaint/resolve/main/fooocus_inpaint_head.pth", 52602, "32f7f838e0c6d8f13437ba8411e77a4688d77a2e34df8857e4ef4d51f6b97692", "inpaint"),
-    "puente": _red("xl-to-v1_interposer-v4.0.safetensors", HF + "mashb1t/misc/resolve/main/xl-to-v1_interposer-v4.0.safetensors", 5667280, "da4c2d772c621134ba1a2d961a439cbc4b4c85c43aae1197ab3c024e2a3efa57", "vae_approx"),
-    "sam": _red("sam_vit_b_01ec64.pth", HF + "mashb1t/misc/resolve/main/sam_vit_b_01ec64.pth", 375042383, "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912", "sam"),
-    "voz": _p("ggml-base.bin", HF + "ggerganov/whisper.cpp/resolve/main/ggml-base.bin", 147951465, "60ed5bc3dd14eea856493d334349b405782ddcaf0028d4b5df4088345fba2efe", lambda: DATA / "voz" / "ggml-base.bin"),
+    "juggernaut": _red("juggernautXL_v8Rundiffusion.safetensors", HF + "lllyasviel/fav_models/resolve/9ed0826762ff6a535ad09c8ead37b63170768b61/fav/juggernautXL_v8Rundiffusion.safetensors", 7105348592, "aeb7e9e6897a1e58b10494bd989d001e3d4bc9b634633cd7b559838f612c2867", "checkpoints"),
+    "relleno": _red("inpaint_v26.fooocus.patch", HF + "lllyasviel/fooocus_inpaint/resolve/74bbcc070e55219adb9b6c3b0d035b34e3697d1d/inpaint_v26.fooocus.patch", 1323362033, "f8657a025104e22d70f9c060635d8e8c2196f433871a2f68dc40abd2171f0d59", "inpaint"),
+    "relleno2": _red("fooocus_inpaint_head.pth", HF + "lllyasviel/fooocus_inpaint/resolve/74bbcc070e55219adb9b6c3b0d035b34e3697d1d/fooocus_inpaint_head.pth", 52602, "32f7f838e0c6d8f13437ba8411e77a4688d77a2e34df8857e4ef4d51f6b97692", "inpaint"),
+    "puente": _red("xl-to-v1_interposer-v4.0.safetensors", HF + "mashb1t/misc/resolve/f93e6891b34e7acd732c52e3274c0c2a2ec836d4/xl-to-v1_interposer-v4.0.safetensors", 5667280, "da4c2d772c621134ba1a2d961a439cbc4b4c85c43aae1197ab3c024e2a3efa57", "vae_approx"),
+    "sam": _red("sam_vit_b_01ec64.pth", HF + "mashb1t/misc/resolve/f93e6891b34e7acd732c52e3274c0c2a2ec836d4/sam_vit_b_01ec64.pth", 375042383, "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912", "sam"),
+    "voz": _p("ggml-base.bin", HF + "ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-base.bin", 147951465, "60ed5bc3dd14eea856493d334349b405782ddcaf0028d4b5df4088345fba2efe", lambda: DATA / "voz" / "ggml-base.bin"),
 }
 
 PAQUETES = {

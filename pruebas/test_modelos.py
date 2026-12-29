@@ -138,6 +138,12 @@ class Catalogo(unittest.TestCase):
         L = json.loads((Path(__file__).resolve().parents[1] / "escritorio/piezas.json").read_text("utf-8")) if (Path(__file__).resolve().parents[1] / "escritorio/piezas.json").is_file() else []
         for p in L: self.assertEqual(len(p["huella"]), {"SHA1": 40, "SHA256": 64, "SHA512": 128}[p["algoritmo"]]); self.assertTrue(p["url"].startswith("https://"))
 
+    def test_versiones_fijas(self):
+        """Un enlace a la última versión deja de coincidir con su huella en cuanto el autor la cambia."""
+        for k, p in modelos.PIEZAS.items():
+            if "huggingface.co" in p["url"]:
+                self.assertRegex(p["url"], r"/resolve/[0-9a-f]{40}/", k); self.assertTrue(p["sha"], k)
+
 
 if __name__ == "__main__":
     unittest.main()
