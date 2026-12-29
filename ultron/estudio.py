@@ -157,17 +157,28 @@ def estado_fooocus():
 
 
 _VRAM = {"ts": 0.0, "v": None}
+_mira = threading.Lock()
+
+
+def _nvidia():
+    """[usada, total, uso, grados] de la gráfica, con None en lo que no diga, o None si no contesta. Un PC cargado puede tardar varios segundos."""
+    try:
+        r = subprocess.run(["nvidia-smi", "--query-gpu=memory.used,memory.total,utilization.gpu,temperature.gpu", "--format=csv,noheader,nounits"], capture_output=True, text=True, timeout=12, creationflags=0x08000000 if WIN else 0)
+        v = [int(x) if x.strip().isdigit() else None for x in r.stdout.strip().splitlines()[0].split(",")]
+        return v if len(v) == 4 and v[0] is not None and v[1] else None
+    except (OSError, subprocess.SubprocessError, ValueError, IndexError):
+        return None
 
 
 def recursos():
     import psutil
-    if time.time() - _VRAM["ts"] > 3:
-        _VRAM["ts"] = time.time()
-        try:
-            r = subprocess.run(["nvidia-smi", "--query-gpu=memory.used,memory.total,utilization.gpu,temperature.gpu", "--format=csv,noheader,nounits"], capture_output=True, text=True, timeout=4, creationflags=0x08000000 if WIN else 0)
-            _VRAM["v"] = [int(x) for x in r.stdout.strip().splitlines()[0].split(",")]
-        except (OSError, subprocess.SubprocessError, ValueError, IndexError):
-            _VRAM["v"] = None
+    with _mira:     # quien pregunta a la vez espera la respuesta en vez de recibir «no hay gráfica»
+        if time.time() - _VRAM["ts"] > 3:
+            v = _nvidia()
+            _VRAM["fallos"] = 0 if v else _VRAM.get("fallos", 0) + 1
+            if v or _VRAM["fallos"] >= 3:   # un fallo suelto no borra una gráfica que ya se vio
+                _VRAM["v"] = v
+            _VRAM["ts"] = time.time()
     m = psutil.virtual_memory()
     return {"ram_usada": m.total - m.available, "ram_total": m.total, "vram_usada": _VRAM["v"][0] << 20 if _VRAM["v"] else None, "vram_total": _VRAM["v"][1] << 20 if _VRAM["v"] else None,
             "gpu": _VRAM["v"][2] if _VRAM["v"] else None, "gpu_temp": _VRAM["v"][3] if _VRAM["v"] else None}

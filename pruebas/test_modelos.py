@@ -145,5 +145,28 @@ class Catalogo(unittest.TestCase):
                 self.assertRegex(p["url"], r"/resolve/[0-9a-f]{40}/", k); self.assertTrue(p["sha"], k)
 
 
+class Grafica(unittest.TestCase):
+    def setUp(self):
+        p = mock.patch.dict(estudio._VRAM, {"ts": 0.0, "v": None, "fallos": 0}); p.start(); self.addCleanup(p.stop)
+
+    def mira(self, dice):
+        estudio._VRAM["ts"] = 0.0
+        with mock.patch.object(estudio.subprocess, "run", side_effect=dice if isinstance(dice, Exception) else None, return_value=mock.Mock(stdout=dice)):
+            return estudio.recursos()["vram_total"]
+
+    def test_un_fallo_suelto_no_borra_la_grafica(self):
+        lento = subprocess.TimeoutExpired("nvidia-smi", 12); gb12 = 12288 << 20
+        self.assertIsNone(self.mira(FileNotFoundError())); self.assertEqual(self.mira("2553, 12288, 2, 52\n"), gb12); self.assertEqual(self.mira("2553, 12288, [N/A], [N/A]\n"), gb12)
+        self.assertEqual([self.mira(lento) for _ in range(3)], [gb12, gb12, None])
+
+    def test_preguntas_a_la_vez(self):
+        def tarda(*a, **k):
+            time.sleep(.3); return mock.Mock(stdout="1, 12288, 2, 52\n")
+        r = []
+        with mock.patch.object(estudio.subprocess, "run", tarda):
+            h = [threading.Thread(target=lambda: r.append(modelos.nvidia())) for _ in range(5)]; [x.start() for x in h]; [x.join() for x in h]
+        self.assertEqual(r, [True] * 5)
+
+
 if __name__ == "__main__":
     unittest.main()
